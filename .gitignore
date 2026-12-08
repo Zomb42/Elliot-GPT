@@ -1,0 +1,37 @@
+# --- Private data: never leaves this Mac (see README "Security rules") ---
+/rawdata/
+/processed/
+/data/
+/outputs/
+
+# Personal config (Elliot's phone numbers, friends' names, facts sheet, avatar)
+/config/people.yaml
+/config/elliot_facts.md
+/config/avatar.*
+
+# Models and trained add-ons (large, and trained on private data)
+/models/
+/adapters/
+*.safetensors
+*.gguf
+*.npy
+
+# Media anywhere in the repo
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.HEIC
+*.mov
+*.MOV
+*.mp4
+*.wav
+*.m4a
+*.aiff
+
+# Python / OS
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store

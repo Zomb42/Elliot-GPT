@@ -1,0 +1,31 @@
+# Copy this file to config/people.yaml (which is git-ignored) and fill it in.
+# Only conversations that include Elliot are ever processed.
+
+elliot:
+  name: Elliot                    # the name the bot uses
+  # Names to search for in your Mac Contacts app. Any phone number / email on
+  # that contact card is treated as Elliot automatically.
+  contact_names: ["Elliot Kim"]
+  # Extra iMessage handles (phone numbers in any format, or Apple ID emails)
+  imessage_handles: []
+  # Display name(s) exactly as they appear in the Instagram export ("sender_name")
+  instagram_names: ["Elliot Kim"]
+
+me:
+  name: Derick                    # how your own messages are labeled
+  instagram_names: ["Derick Shi"]
+
+# Optional: label people by first name. Keys can be phone numbers, emails or
+# Instagram display names. Anyone not listed here (and not in Contacts) gets
+# their Instagram first name or a stable label like "Friend 3".
+friends: {}
+#  "+1 555 123 4567": Sam
+#  "Sam Lee": Sam
+
+settings:
+  use_contacts: true              # read names from the Mac Contacts database
+  session_gap_hours: 2            # a gap longer than this starts a new conversation session
+  context_turns: 15               # how many earlier turns the model sees
+  max_context_chars: 4000         # ~1,100 tokens; keeps examples under max_seq_length
+  valid_fraction: 0.10            # newest 10% of sessions -> test, the 10% before -> valid
+  test_fraction: 0.10

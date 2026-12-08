@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elliot-GPT 👑</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="profile">
+      <div class="avatar-wrap big"><img class="avatar" src="/avatar" alt=""><span class="crown">👑</span></div>
+      <h1><span id="elliot-name">Elliot</span>-GPT</h1>
+      <p class="tagline">The king, digitized.</p>
+      <span id="mode-badge" class="badge">loading…</span>
+    </div>
+
+    <section class="panel">
+      <h2>Settings</h2>
+      <label>You're texting as
+        <input id="my-name" type="text" autocomplete="off">
+      </label>
+      <label>Where
+        <select id="platform">
+          <option value="imessage">iMessage</option>
+          <option value="instagram">Instagram DMs</option>
+        </select>
+      </label>
+      <label class="check"><input id="is-group" type="checkbox"> Group chat
+        <small>(change "texting as" between messages to play several friends)</small>
+      </label>
+      <button id="new-chat" class="ghost">New chat</button>
+    </section>
+
+    <section class="panel" id="facts-panel" hidden>
+      <h2>Elliot facts</h2>
+      <ul id="facts"></ul>
+    </section>
+
+    <p class="fineprint">AI Elliot, not the real one. Runs entirely on this Mac.</p>
+  </aside>
+
+  <main class="chat">
+    <header class="chat-header">
+      <div class="avatar-wrap"><img class="avatar" src="/avatar" alt=""></div>
+      <div>
+        <div class="name" id="header-name">Elliot</div>
+        <div class="status" id="status">online</div>
+      </div>
+    </header>
+
+    <div id="messages" class="messages" aria-live="polite"></div>
+
+    <form id="composer" class="composer">
+      <input id="input" type="text" placeholder="Text Elliot…" autocomplete="off" autofocus>
+      <button type="submit" aria-label="Send">↑</button>
+    </form>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

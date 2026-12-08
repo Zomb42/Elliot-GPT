@@ -1,0 +1,36 @@
+# LoRA fine-tuning settings for mlx-lm.
+# Run from the repo root:   .venv/bin/mlx_lm.lora --config text/lora_config.yaml
+#
+# Plain-English guide to the knobs:
+#   model           the frozen base model (4-bit = compressed so it fits in 16 GB)
+#   num_layers      how many of the model's layers get a LoRA add-on (more = more capacity, more memory)
+#   rank            size of each add-on; 8-16 is plenty for "learn a texting style"
+#   learning_rate   step size; too high -> unstable/garbled, too low -> learns nothing
+#   iters           training steps. With batch_size 4, one pass over N examples = N/4 steps.
+#                   Watch "Val loss": stop (pick the checkpoint) where it stops going down.
+#   mask_prompt     only Elliot's replies count toward the loss, not his friends' messages
+
+model: "mlx-community/Qwen3-4B-Instruct-2507-4bit"
+train: true
+data: "data"
+adapter_path: "adapters/elliot-4b"
+
+fine_tune_type: lora
+mask_prompt: true
+num_layers: 16
+lora_parameters:
+  rank: 16
+  scale: 20.0
+  dropout: 0.05
+
+batch_size: 4
+grad_checkpoint: true          # trades a bit of speed for a lot less memory
+max_seq_length: 2048
+learning_rate: 1.0e-4
+iters: 1000
+
+steps_per_report: 25
+steps_per_eval: 100
+val_batches: -1                # use the whole validation set each time
+save_every: 100                # keeps a checkpoint every 100 steps so we can pick the best one
+seed: 0
